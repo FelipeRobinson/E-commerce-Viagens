@@ -8,77 +8,228 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="./style.css">
     <link rel="icon" href="../../img/image.png">
 </head>
 <body>
-    <header>
-        <nav class="primary-nav">
-            <a href="../../index.html" class="logo">
-                <img src="../../img/image.png" alt="Logo Oceanun">
-                <span>Oceanun</span>
+    <nav>
+        <a href="../../index.html" class="logo">
+            <img src="../../img/image.png" alt="Logo Oceanun">
+            <span>Oceanun</span>
+        </a>
+        <ul class="menu">
+            <li><a href="../../index.html">Início</a></li>
+            <li><a href="../cruzeiros/index.html">Cruzeiros</a></li>
+            <li><a href="../pacotes/index.html">Pacotes</a></li>
+        </ul>
+        <div class="acoes">
+            <form class="pesquisa" role="search">
+                <input type="text" placeholder="Pesquisar">
+                <button type="submit" aria-label="Pesquisar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+            <a href="../carrinho/index.html" class="icone" aria-label="Carrinho">
+                <i class="fa-solid fa-cart-shopping"></i>
             </a>
-            <ul class="nav-links">
-                <li><a href="../../index.html">Início</a></li>
-                            <li><a href="../cruzeiros/index.html">Cruzeiros</a></li>
-                            <li><a href="../pacotes/index.html">Pacotes</a></li>
-            </ul>
-            <div class="nav-actions">
-                <form class="search-field">
-                    <input type="text" placeholder="Pesquisar">
-                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-                </form>
-                <a href="../carrinho/index.html" class="action-icon" aria-label="Carrinho">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                </a>
-                <a href="#" class="action-icon" aria-label="Perfil">
-                    <i class="fa-solid fa-circle-user"></i>
-                </a>
-            </div>
-        </nav>
-        <nav class="secondary-nav">
-            <ul class="secondary-links">
-                <li><a href="index.html" class="active">Perfil</a></li>
-                <li><a href="viagens/index.html">Viagens</a></li>
-                <li><a href="ajuda/index.html">Central de ajuda</a></li>
-            </ul>
-        </nav>
-    </header>
+            <a href="index.html" class="icone" aria-label="Minha conta">
+                <i class="fa-solid fa-circle-user"></i>
+            </a>
+        </div>
+    </nav>
+    <nav class="secondary-nav">
+        <ul class="secondary-links">
+            <li><a href="index.html" class="active">Perfil</a></li>
+            <li><a href="viagens/index.html">Viagens</a></li>
+            <li><a href="ajuda/index.html">Central de ajuda</a></li>
+        </ul>
+    </nav>
 
     <main class="profile-container">
         <div class="profile-avatar">
             <i class="fa-solid fa-user"></i>
         </div>
 
-        <div class="profile-info">
-            <div class="info-column col-1">
-                <div class="data-group">
-                    <span class="label">Nome do Usuário:</span>
-                    <span class="value">Anderson Barbosa</span>
+        <section id="perfil-dados" class="perfil-painel" hidden>
+            <header class="perfil-hero">
+                <div class="hero-foto">
+                    <div class="hero-avatar">
+                        <img id="avatar-img" alt="Sua foto de perfil" hidden>
+                        <i class="fa-solid fa-user" id="avatar-icone" aria-hidden="true"></i>
+                    </div>
+                    <button type="button" class="avatar-trocar" id="foto-escolher" aria-label="Trocar foto de perfil" title="Trocar foto">
+                        <i class="fa-solid fa-camera"></i>
+                    </button>
+                    <input type="file" id="foto-arquivo" accept="image/png,image/jpeg,image/webp" hidden>
                 </div>
-                <div class="data-group">
-                    <span class="label">CPF:</span>
-                    <span class="value">132.576.978-09</span>
+                <div class="hero-texto">
+                    <p class="hero-saudacao">Olá,</p>
+                    <h1 id="hero-nome"></h1>
+                    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span id="hero-email"></span></p>
+                    <p class="hero-desde" id="hero-desde"></p>
+                    <div class="foto-acoes">
+                        <button type="button" class="hero-link" id="foto-pasta" hidden><i class="fa-solid fa-folder-open"></i> Gravar foto em img/perfil</button>
+                        <button type="button" class="hero-link" id="foto-remover" hidden><i class="fa-solid fa-trash"></i> Remover foto</button>
+                    </div>
+                    <p class="foto-status" id="foto-status" role="status"></p>
                 </div>
-                <div class="data-group">
-                    <span class="label">Data de nascimento:</span>
-                    <span class="value">29/mai/1999</span>
+                <div class="hero-acoes">
+                    <button type="button" class="perfil-btn amarelo" id="perfil-editar"><i class="fa-solid fa-pen"></i> Editar dados</button>
+                    <button type="button" class="perfil-btn claro" id="perfil-sair"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
                 </div>
+            </header>
+
+            <div class="perfil-grade">
+                <section class="perfil-cartao cab-azul">
+                    <header><i class="fa-solid fa-id-card" aria-hidden="true"></i><h2>Dados pessoais</h2></header>
+                    <dl class="cartao-corpo dados-lista">
+                        <div><dt>Nome</dt><dd id="ver-nome"></dd></div>
+                        <div><dt>CPF</dt><dd id="ver-cpf"></dd></div>
+                        <div><dt>Nascimento</dt><dd id="ver-nascimento"></dd></div>
+                        <div><dt>E-mail</dt><dd id="ver-email"></dd></div>
+                        <div><dt>Telefone</dt><dd id="ver-telefone"></dd></div>
+                    </dl>
+                </section>
+
+                <section class="perfil-cartao cab-amarelo">
+                    <header><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><h2>Resumo da conta</h2></header>
+                    <div class="cartao-corpo">
+                        <p class="completo-rotulo">Perfil <strong id="completo-pct"></strong> completo</p>
+                        <div class="completo-trilho" aria-hidden="true"><div class="completo-barra" id="completo-barra"></div></div>
+                        <p class="completo-dica" id="completo-dica"></p>
+                        <ul class="resumo-lista">
+                            <li><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Cliente desde</span><strong id="resumo-desde"></strong></li>
+                            <li><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>Itens no carrinho</span><strong id="resumo-carrinho"></strong></li>
+                            <li><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Mensagens com a equipe</span><strong id="resumo-mensagens"></strong></li>
+                        </ul>
+                        <div class="resumo-botoes">
+                            <a class="perfil-btn secundario" href="../carrinho/index.html">Ver carrinho</a>
+                            <button type="button" class="perfil-btn secundario" id="abrir-chat">Falar com a equipe</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="perfil-cartao cab-escuro">
+                    <header><i class="fa-solid fa-location-dot" aria-hidden="true"></i><h2>Endereço</h2></header>
+                    <form class="cartao-corpo campos-grade" id="form-endereco" novalidate>
+                        <label class="perfil-campo">CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><span class="erro" data-erro="cep"></span></label>
+                        <label class="perfil-campo">Estado<select name="uf" autocomplete="address-level1"><option value="">Selecione</option></select><span class="erro" data-erro="uf"></span></label>
+                        <label class="perfil-campo largo">Rua<input name="rua" autocomplete="address-line1" maxlength="120"></label>
+                        <label class="perfil-campo">Número<input name="numero" maxlength="10"></label>
+                        <label class="perfil-campo">Complemento<input name="complemento" autocomplete="address-line2" maxlength="60"></label>
+                        <label class="perfil-campo largo">Cidade<input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+                        <div class="largo cartao-rodape">
+                            <button type="submit" class="perfil-btn">Salvar endereço</button>
+                            <span class="salvo" role="status"></span>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="perfil-cartao cab-azul">
+                    <header><i class="fa-solid fa-bell" aria-hidden="true"></i><h2>Preferências de contato</h2></header>
+                    <form class="cartao-corpo" id="form-preferencias" novalidate>
+                        <label class="alternar"><input type="checkbox" name="email"><span class="alternar-trilho" aria-hidden="true"></span>
+                            <span><strong>Ofertas por e-mail</strong><small>Promoções e novos cruzeiros.</small></span></label>
+                        <label class="alternar"><input type="checkbox" name="whatsapp"><span class="alternar-trilho" aria-hidden="true"></span>
+                            <span><strong>Avisos pelo WhatsApp</strong><small>Lembretes de embarque e pagamento.</small></span></label>
+                        <label class="perfil-campo">Destino de interesse<select name="destino"><option value="">Nenhum</option></select></label>
+                        <div class="cartao-rodape">
+                            <button type="submit" class="perfil-btn">Salvar preferências</button>
+                            <span class="salvo" role="status"></span>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="perfil-cartao cab-degrade">
+                    <header><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><h2>Alterar senha</h2></header>
+                    <form class="cartao-corpo" id="form-senha" novalidate>
+                        <label class="perfil-campo">Senha atual<input type="password" name="atual" autocomplete="current-password"><span class="erro" data-erro="atual"></span></label>
+                        <label class="perfil-campo">Nova senha<input type="password" name="nova" autocomplete="new-password"><span class="erro" data-erro="nova"></span></label>
+                        <label class="perfil-campo">Confirmar nova senha<input type="password" name="confirmar" autocomplete="new-password"><span class="erro" data-erro="confirmar"></span></label>
+                        <span class="erro" data-erro="geral"></span>
+                        <div class="cartao-rodape">
+                            <button type="submit" class="perfil-btn">Alterar senha</button>
+                            <span class="salvo" role="status"></span>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="perfil-cartao cab-perigo">
+                    <header><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><h2>Excluir conta</h2></header>
+                    <div class="cartao-corpo">
+                        <p>Apaga seus dados, endereço, preferências e foto deste navegador. Não é possível desfazer.</p>
+                        <div class="cartao-rodape">
+                            <button type="button" class="perfil-btn perigo" id="perfil-excluir">Excluir minha conta</button>
+                        </div>
+                    </div>
+                </section>
             </div>
-            <div class="info-column col-2">
-                <div class="data-group">
-                    <span class="label">E-mail:</span>
-                    <span class="value">barbosinha@gmail.com</span>
-                </div>
-                <div class="data-group">
-                    <span class="label">Número:</span>
-                    <span class="value">+55 (19) 99170-9876</span>
-                </div>
+        </section>
+
+        <form id="login-form" class="form-perfil" novalidate hidden>
+            <h1>Entrar</h1>
+            <label for="login-email">E-mail ou usuário</label>
+            <input id="login-email" name="email" type="text" autocomplete="username">
+
+            <label for="login-senha">Senha</label>
+            <input id="login-senha" name="senha" type="password" autocomplete="current-password">
+
+            <p class="erro" id="erro-login" role="alert"></p>
+            <div class="perfil-botoes">
+                <button type="submit" class="perfil-btn" id="login-entrar">Entrar</button>
             </div>
-        </div>
+            <p class="troca-acesso">Não tem conta? <button type="button" id="ir-cadastro">Cadastre-se</button></p>
+        </form>
+
+        <form id="perfil-form" class="form-perfil" novalidate hidden>
+            <h1 id="perfil-titulo"></h1>
+            <p class="troca-acesso" id="perfil-aviso">Já tem conta? <button type="button" id="ir-login">Entrar</button></p>
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" aria-describedby="erro-nome">
+            <p class="erro" id="erro-nome"></p>
+
+            <label for="cpf">CPF</label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" aria-describedby="erro-cpf">
+            <p class="erro" id="erro-cpf"></p>
+
+            <label for="nascimento">Data de nascimento</label>
+            <input id="nascimento" name="nascimento" type="date" autocomplete="bday" aria-describedby="erro-nascimento">
+            <p class="erro" id="erro-nascimento"></p>
+
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="erro-email">
+            <p class="erro" id="erro-email"></p>
+
+            <label for="telefone">Telefone com DDD</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel-national" placeholder="(19) 99999-9999" aria-describedby="erro-telefone">
+            <p class="erro" id="erro-telefone"></p>
+
+            <div id="campos-senha">
+                <label for="senha">Senha</label>
+                <input id="senha" name="senha" type="password" autocomplete="new-password" aria-describedby="erro-senha">
+                <p class="erro" id="erro-senha"></p>
+
+                <label for="confirmar">Confirmar senha</label>
+                <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" aria-describedby="erro-confirmar">
+                <p class="erro" id="erro-confirmar"></p>
+            </div>
+
+            <p class="erro" id="erro-geral" role="alert"></p>
+            <div class="perfil-botoes">
+                <button type="submit" class="perfil-btn" id="perfil-salvar"></button>
+                <button type="button" class="perfil-btn secundario" id="perfil-cancelar">Cancelar</button>
+            </div>
+        </form>
     </main>
+
+    <footer>
+        <p>&copy; 2026 Oceanun. Todos os direitos reservados.</p>
+    </footer>
     <button id="chat" aria-label="ChatBot"><i class="fa-solid fa-comments"></i></button>
 
+    <script src="../../js/pacotes-db.js"></script>
+    <script src="../../js/catalogo.js"></script>
     <script src="./script.js"></script>
 </body>
 </html>
